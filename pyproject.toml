@@ -1,0 +1,38 @@
+[project]
+name = "vn-sketchup-mcp"
+version = "1.0.0"
+description = "SketchUp MCP server (Vietnamese-friendly fork). Control SketchUp from Claude Code / Codex / Antigravity via MCP. Fixed to pin mcp<2 so it runs out of the box."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "andyluu98" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+# KEY FIX vs upstream: pin mcp below 2.0.
+# mcp 2.x removed `mcp.server.fastmcp` (FastMCP renamed to MCPServer), which
+# crashed the upstream server on import. Pinning <2 keeps FastMCP available.
+dependencies = [
+    "mcp[cli]>=1.3,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/andyluu98/vn-sketchup-mcp"
+Issues = "https://github.com/andyluu98/vn-sketchup-mcp/issues"
+
+[project.scripts]
+vn-sketchup-mcp = "sketchup_mcp.server:main"
+sketchup-mcp = "sketchup_mcp.server:main"
+
+[project.entry-points.mcp]
+sketchup = "sketchup_mcp.server:mcp"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
